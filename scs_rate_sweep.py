@@ -19,6 +19,7 @@ Usage:
     python3 scs_rate_sweep.py /path/to/parent --out /path/to/output_folder
 
     python3 scs_rate_sweep.py /Users/fstern/Desktop/SDHmodel/data
+    python3 scs_rate_sweep.py /Users/fstern/Desktop/comp-neuro/data
 
 """
 import argparse

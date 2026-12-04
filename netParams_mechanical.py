@@ -30,8 +30,8 @@ with open('spkt/spkt_SAII_%s.json' %(cfg.freq), 'rb') as spkt_SAII: spkt_SAII = 
 with open('spkt/spkt_Ad_%s.json' %(cfg.freq), 'rb') as spkt_Ad: spkt_Ad = json.load(spkt_Ad)
 with open('spkt/spkt_C_%s.json' %(cfg.freq), 'rb') as spkt_C: spkt_C = json.load(spkt_C)
 
-spkt_SAI_base = make_poisson_pop(rate=500, n_cells=10, t_start=0, t_stop=cfg.duration, seed_base= None)
-spkt_SAII_base = make_poisson_pop(rate=500, n_cells=10, t_start=0, t_stop=cfg.duration, seed_base= None)
+spkt_SAI_base = make_poisson_pop(rate=5, n_cells=10, t_start=0, t_stop=cfg.duration, seed_base= None)
+spkt_SAII_base = make_poisson_pop(rate=5, n_cells=10, t_start=0, t_stop=cfg.duration, seed_base= None)
 
 # --- Stimulation train settings ---
 PULSE_START = 11500   # ms, first pulse onset
@@ -60,10 +60,12 @@ spkt_SAI  = merge_trains(spkt_SAI_base,  *spkt_SAI_pulses)
 spkt_SAII = merge_trains(spkt_SAII_base, *spkt_SAII_pulses)
 
 spkt_C = make_poisson_pop(rate=7, n_cells=80, t_start=0, t_stop=cfg.duration, seed_base= None)
+#spkt_C = make_poisson_pop(rate=12, n_cells=16, t_start=0, t_stop=cfg.duration, seed_base= 1)
+
 
 ## PRIMARY AFFERENTS TIME-VARYING STIMULUS (NORMAL STIMULUS)
-netParams.popParams['Ab_SAI'] = {'cellModel': 'VecStim', 'numCells': 10, 'spkTimes': spkt_SAI_base}  # input from Ab_slow adapting type I
-netParams.popParams['Ab_SAII'] = {'cellModel': 'VecStim', 'numCells': 10, 'spkTimes': spkt_SAII_base}  # input from Ab_slow adapting type II
+#netParams.popParams['Ab_SAI'] = {'cellModel': 'VecStim', 'numCells': 10, 'spkTimes': spkt_SAI_base}  # input from Ab_slow adapting type I
+#netParams.popParams['Ab_SAII'] = {'cellModel': 'VecStim', 'numCells': 10, 'spkTimes': spkt_SAII_base}  # input from Ab_slow adapting type II
 #netParams.popParams['Ad'] = {'cellModel': 'VecStim', 'numCells': 20, 'spkTimes': spkt_Ad}  # input from Adelta
 netParams.popParams['C_PEP'] = {'cellModel': 'VecStim', 'numCells': 80, 'spkTimes': spkt_C}  # input from peptidergic C fibers
 #netParams.popParams['C_NP'] = {'cellModel': 'VecStim', 'numCells': 80, 'spkTimes': spkt_C}  # input from non-peptidergic C fibers
@@ -96,11 +98,11 @@ netParams.cellParams['NK1Rule'] = cells.PROcellRule
 #netParams.popParams['PV'] = {'cellType': 'IN', 'numCells': 15} # PV+ neurons (inhibitory)
 #netParams.popParams['DOR' ] = {'cellType': 'EXdl', 'numCells': 30} # DOR+ neurons (excitatory)
 #netParams.popParams['TrC'] = {'cellType': 'EXib', 'numCells': 10} # Transient Central neurons (excitatory)
-netParams.popParams['DYN'] = {'cellType': 'IN', 'numCells': 60} # Central/DYN+ neurons (inhibitory)
+#netParams.popParams['DYN'] = {'cellType': 'IN', 'numCells': 60} # Central/DYN+ neurons (inhibitory)
 #netParams.popParams['SOM'] = {'cellType': 'SOM', 'numCells': 15} # SOM+ neurons (excitatory)
 #netParams.popParams['CR'] = {'cellType': 'CR', 'numCells': 20} # CR+ neurons (excitatory)
 #netParams.popParams['ISLET'] = {'cellType': 'IN', 'numCells': 15} # Islet-type neurons (inhibitory)
-#netParams.popParams['NK1'] = {'cellType': 'PRO', 'numCells': 10} # NK1+ neurons (projection)
+netParams.popParams['NK1'] = {'cellType': 'PRO', 'numCells': 10} # NK1+ neurons (projection) #10 cells
 
 ###################################################################################################################################
 #   Synaptic Mechanisms
@@ -422,7 +424,7 @@ netParams.connParams['C_PEP_AMPA->NK1'] = {
     'preConds': {'popLabel': 'C_PEP'}, 
     'postConds': {'popLabel': 'NK1'},  
     'weight': cfg.C_NK1_AMPA,
-    'probability': 0.2,
+    'probability': .2,
     'sec': 'dend',
     'delay': 10.0,
     'loc': 0.5,
@@ -433,7 +435,7 @@ netParams.connParams['C_PEP_NMDA->NK1'] = {
     'preConds': {'popLabel': 'C_PEP'}, 
     'postConds': {'popLabel': 'NK1'},  
     'weight': cfg.C_NK1_NMDA,
-    'probability': 0.2,
+    'probability': .2,
     'sec': 'dend',
     'delay': 10.0,
     'loc': 0.5,
@@ -444,7 +446,7 @@ netParams.connParams['C_PEP_NK1->NK1'] = {
     'preConds': {'popLabel': 'C_PEP'}, 
     'postConds': {'popLabel': 'NK1'},  
     'weight': cfg.C_NK1_NK1,
-    'probability': 0.2,
+    'probability': .2,
     'sec': 'dend',
     'delay': 10.0,
     'loc': 0.5,
@@ -811,9 +813,6 @@ netParams.connParams['CR_NK1->NK1'] = {
     'delay': 0.5, 
     'loc': 0.5,
     'synMech': 'NK13'}
-    
-    
-    
     
 netParams.connParams['DOR_AMPA->CR'] = {
     'oneSynPerNetcon': True,
