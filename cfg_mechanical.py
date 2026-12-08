@@ -11,7 +11,7 @@ cfg = specs.SimConfig()
 
 cfg.hParams = {'celsius': 36, 'v_init': -60 }
 cfg.vrest = cfg.hParams['v_init']
-cfg.duration = 13000
+cfg.duration = 5000
  
 cfg.recordStep = 0.025
 
@@ -115,7 +115,7 @@ cfg.analysis['plotRaster'] = {'include': ['all'], 'timeRange': [0, cfg.duration]
 cfg.analysis['plotConn'] = {'includePre': ['all'], 'includePost': ['all'], 'feature': 'weight','logPlot': True, 'saveFig': True, 'showFig': True}
 # cfg.analysis['plotSpikeHist'] = {'include': ['eachPop'], 'timeRange': [0,cfg.duration], 'spikeHistBin': 5, 'saveFig': True, 'showFig': False}
 # cfg.analysis['plotSpikeStats'] = {'include': ['eachPop'], 'timeRange': [0,cfg.duration], 'saveFig': True, 'showFig': False}
-cfg.analysis['plotTraces'] = {'include': [20], 'timeRange': [0, cfg.duration], 'saveFig': True, 'showFig': False}
+cfg.analysis['plotTraces'] = {'include': [80], 'timeRange': [0, cfg.duration], 'saveFig': True, 'showFig': False}
 # cfg.analysis['plot2Dnet'] = False 
 
 # use for GA simulation

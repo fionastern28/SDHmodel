@@ -46,14 +46,14 @@ Run from inside the SDHmodel folder (with spkt/ and the compiled mods):
   PARALLEL (20 cores), default rates x 4 trials:
   mkdir -p logs
   for r in $(python3 -c "import ab_pkc_sweep as s; print(*s.DEFAULT_RATES)"); do for t in 0 1 2 3; do echo "$r $t"; done; done | \\
-  xargs -P 20 -n 2 sh -c 'python3 ab_pkc_sweep.py --rate $0 --trial $1 --duration 6000 --win 2000 6000 > logs/log_sdh_pkc_r$0_t$1.txt 2>&1'
+  xargs -P 20 -n 2 sh -c 'python3 ab_pkc_sweep.py --rate $0 --trial $1 > logs/log_sdh_pkc_r$0_t$1.txt 2>&1'
 """
 import argparse
 import csv
 import os
 import sys
 
-DEFAULT_RATES = [0, 1, 2, 5, 7, 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90]   # Hz
+DEFAULT_RATES = [0, 1, 2, 5, 7, 10, 12, 15, 17, 20, 25]   # Hz
 
 # make the model folder (cwd) importable
 sys.path.insert(0, os.getcwd())
@@ -73,8 +73,8 @@ def parse_args():
     ap.add_argument("--trials", type=int, default=4, help="trials per rate")
     ap.add_argument("--rate", type=float, help="run only this rate (use with --trial)")
     ap.add_argument("--trial", type=int, help="run only this trial index (0-based)")
-    ap.add_argument("--duration", type=float, default=10000.0, help="sim length (ms)")
-    ap.add_argument("--win", type=float, nargs=2, default=[2000.0, 10000.0],
+    ap.add_argument("--duration", type=float, default=5000.0, help="sim length (ms)")
+    ap.add_argument("--win", type=float, nargs=2, default=[000.0, 5000.0],
                     metavar=("START", "END"),
                     help="window (ms) for measuring target firing rate; skips the start-up transient")
     ap.add_argument("--out", default="data/ab_pkc_sweep", help="folder for the per-run CSVs")

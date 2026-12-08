@@ -59,7 +59,7 @@ def merge_two_trains(a, b):
 spkt_SAI  = merge_trains(spkt_SAI_base,  *spkt_SAI_pulses)
 spkt_SAII = merge_trains(spkt_SAII_base, *spkt_SAII_pulses)
 
-spkt_C = make_poisson_pop(rate=7, n_cells=80, t_start=0, t_stop=cfg.duration, seed_base= None)
+spkt_C = make_poisson_pop(rate=20, n_cells=80, t_start=0, t_stop=cfg.duration, seed_base= None)
 #spkt_C = make_poisson_pop(rate=12, n_cells=16, t_start=0, t_stop=cfg.duration, seed_base= 1)
 
 
